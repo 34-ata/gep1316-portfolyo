@@ -82,7 +82,7 @@ textarea:focus-visible {
   padding: 0 24px;
 }
 
-main {
+main.kapsayici {
   padding-top: 32px;
   padding-bottom: 48px;
 }
