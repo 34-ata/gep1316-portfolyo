@@ -222,6 +222,12 @@ main > .iki-sutun {
   gap: 6px;
 }
 
+input::placeholder,
+textarea::placeholder {
+  color: var(--soluk);
+  opacity: 1;
+}
+
 label {
   font-weight: 600;
 }
