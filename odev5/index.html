@@ -101,7 +101,8 @@
 
       <section class="kutu" aria-labelledby="form-baslik">
         <h2 id="form-baslik">Bana Yazın</h2>
-        <form class="form" aria-describedby="form-notu" action="mailto:fatihmehmet.ata@bahcesehir.edu.tr" method="post" enctype="text/plain">
+        <form class="form" aria-labelledby="form-baslik" action="mailto:fatihmehmet.ata@bahcesehir.edu.tr" method="post" enctype="text/plain">
+          <p class="not" id="form-notu">Tüm alanlar zorunludur. Gönder'e bastığınızda e-posta uygulamanız mesajınızla birlikte açılır.</p>
           <div class="alan">
             <label for="ad">Ad</label>
             <input type="text" id="ad" name="ad" autocomplete="name" placeholder="Adınız" required>
@@ -114,8 +115,7 @@
             <label for="mesaj">Mesaj</label>
             <textarea id="mesaj" name="mesaj" rows="4" placeholder="Mesajınız" required></textarea>
           </div>
-          <button type="submit">Gönder</button>
-          <p class="not" id="form-notu">Gönder'e bastığınızda e-posta uygulamanız mesajınızla birlikte açılır.</p>
+          <button type="submit" aria-describedby="form-notu">Gönder</button>
         </form>
       </section>
     </div>
