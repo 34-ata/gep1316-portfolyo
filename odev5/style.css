@@ -142,11 +142,11 @@ main > .iki-sutun {
 }
 
 .etiketler li {
-  padding: 8px 18px;
-  border: 1px solid var(--vurgu);
-  border-radius: 999px;
-  color: var(--vurgu);
-  font-weight: 600;
+  padding: 6px 14px;
+  background: var(--cizgi);
+  border-radius: 6px;
+  color: var(--metin);
+  font-weight: 500;
 }
 
 /* ===== 5. Kart bölümü (grid) ===== */
