@@ -33,3 +33,8 @@ Ekonomi bana bir işletmenin hangi kararı neden verdiğini anlatıyor; kodlama 
 - **Haftalık Ödev 3:** Fisher denklemiyle reel getiri hesaplayıcısı ve hata avı → [odev3/](odev3/)
   - [hesaplayici.py](odev3/hesaplayici.py): Nominal getiri, enflasyon ve vadeye göre yıllık ve toplam reel getiriyi hesaplayan program
   - [PROMPTLAR.md](odev3/PROMPTLAR.md): YZ ile çalışma günlüğü, YZ kullanım beyanı ve kaynakça
+- **Haftalık Ödev 4:** Fonksiyon ve listelerle atölye sipariş defteri uygulaması → [gep1316-odev4](https://github.com/34-ata/gep1316-odev4)
+- **Haftalık Ödev 5:** HTML/CSS ile kişisel tanıtım sayfası (dijital kartvizit) → [odev5/](odev5/) · [canlı sayfa](https://34-ata.github.io/gep1316-portfolyo/odev5/)
+  - [index.html](odev5/index.html) ve [style.css](odev5/style.css): YZ prototipi üzerine 8 değişiklik ve erişilebilirlik düzeltmeleri
+  - [ekran_goruntuleri/](odev5/ekran_goruntuleri/): Prototip ve son hâl, form testleri, kontrast, Lighthouse, WAVE ve klavye testi
+- **Ara Değerlendirme Ödevi 2:** Bu repodaki çok sayfalı portfolyo sitesi → [canlı site](https://34-ata.github.io/gep1316-portfolyo/)
