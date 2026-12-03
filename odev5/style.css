@@ -206,7 +206,6 @@ main > .iki-sutun {
 .etiket {
   color: var(--soluk);
   font-size: 0.875rem;
-  text-transform: uppercase;
   letter-spacing: 0.05em;
 }
 
