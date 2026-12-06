@@ -125,3 +125,61 @@ for (const alan of formAlanlari) {
     }
   });
 }
+
+const sozler = [
+  {
+    soz: "Fiyat, ödediğin şeydir; değer, aldığın şey.",
+    yazar: "Warren Buffett (Ben Graham'dan aktararak)",
+    kaynak: "Berkshire Hathaway 2008 Hissedar Mektubu"
+  },
+  {
+    soz: "Başkaları açgözlüyken korkmaya, başkaları korkarken açgözlü olmaya çalışıyoruz.",
+    yazar: "Warren Buffett",
+    kaynak: "Berkshire Hathaway 1986 Hissedar Mektubu"
+  },
+  {
+    soz: "Zorluk, yeni fikirler geliştirmekte değil, eskilerinden kurtulmaktadır.",
+    yazar: "John Maynard Keynes",
+    kaynak: "İstihdam, Faiz ve Paranın Genel Teorisi, Önsöz (1936)"
+  },
+  {
+    soz: "Ekonominin tuhaf görevi, insanlara tasarlayabileceklerini sandıkları şeyler hakkında aslında ne kadar az şey bildiklerini göstermektir.",
+    yazar: "Friedrich A. Hayek",
+    kaynak: "The Fatal Conceit (1988)"
+  },
+  {
+    soz: "Geleceği tahmin etmenin en iyi yolu, onu icat etmektir.",
+    yazar: "Alan Kay",
+    kaynak: "Xerox PARC (1971)"
+  }
+];
+
+const sozMetni = document.querySelector("#soz-metni");
+const sozYazari = document.querySelector("#soz-yazari");
+const sozKaynagi = document.querySelector("#soz-kaynagi");
+const sozDugmesi = document.querySelector(".soz-dugme");
+let gosterilenSozSirasi = 0;
+
+function yeniSozSirasiSec(oncekiSira) {
+  let yeniSira = Math.floor(Math.random() * (sozler.length - 1));
+  if (yeniSira >= oncekiSira) {
+    yeniSira = yeniSira + 1;
+  }
+  return yeniSira;
+}
+
+function soziGoster(sira) {
+  const secilenSoz = sozler[sira];
+  sozMetni.textContent = secilenSoz.soz;
+  sozYazari.textContent = secilenSoz.yazar;
+  sozKaynagi.textContent = secilenSoz.kaynak;
+  gosterilenSozSirasi = sira;
+}
+
+soziGoster(Math.floor(Math.random() * sozler.length));
+
+sozDugmesi.addEventListener("click", function () {
+  soziGoster(yeniSozSirasiSec(gosterilenSozSirasi));
+});
+
+sozDugmesi.hidden = false;

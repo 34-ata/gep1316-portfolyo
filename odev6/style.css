@@ -132,21 +132,26 @@ main > .iki-sutun {
   font-size: 1.15rem;
 }
 
-.tema-dugme {
-  align-self: center;
-  margin-left: auto;
+.tema-dugme,
+.soz-dugme {
   padding: 8px 18px;
   border: 2px solid var(--vurgu);
   background: transparent;
   color: var(--vurgu);
   font-size: 0.95rem;
   font-weight: 600;
-  white-space: nowrap;
 }
 
-.tema-dugme:hover {
+.tema-dugme:hover,
+.soz-dugme:hover {
   background: var(--vurgu);
   color: var(--vurgu-uzeri);
+}
+
+.tema-dugme {
+  align-self: center;
+  margin-left: auto;
+  white-space: nowrap;
 }
 
 /* ===== 4. Kutular ve iki sütunlu yerleşim (grid) ===== */
@@ -162,6 +167,38 @@ main > .iki-sutun {
   background: var(--yuzey);
   border: 1px solid var(--cizgi);
   border-radius: var(--yaricap);
+}
+
+.yan-sutun {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.alinti {
+  margin: 0 0 16px;
+  min-height: 11rem;
+}
+
+.alinti blockquote {
+  margin: 0 0 12px;
+  padding-left: 16px;
+  border-left: 4px solid var(--vurgu);
+  font-size: 1.1rem;
+  font-style: italic;
+}
+
+.alinti blockquote p {
+  margin: 0;
+}
+
+.alinti figcaption {
+  color: var(--soluk);
+  font-size: 0.95rem;
+}
+
+.soz-kutusu .not {
+  margin-top: 16px;
 }
 
 /* İlgi alanları: etiket görünümlü liste (flexbox) */
