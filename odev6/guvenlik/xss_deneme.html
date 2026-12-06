@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>XSS Deneme Sayfası</title>
+  <style>
+    :root {
+      --zemin: #f8fafc;
+      --yuzey: #ffffff;
+      --cizgi: #cbd5e1;
+      --metin: #0f172a;
+      --soluk: #475569;
+      --vurgu: #0f766e;
+      --guvensiz: #b91c1c;
+      --guvenli: #166534;
+      color-scheme: light;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--zemin);
+      color: var(--metin);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 32px 16px 48px;
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: 1.75rem;
+      line-height: 1.25;
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      font-size: 1.2rem;
+    }
+
+    p {
+      margin: 0 0 12px;
+    }
+
+    code {
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: #e2e8f0;
+      font-size: 0.9em;
+    }
+
+    .aciklama {
+      margin-bottom: 24px;
+      padding: 16px 20px;
+      border-left: 4px solid var(--vurgu);
+      background: var(--yuzey);
+      color: var(--soluk);
+    }
+
+    .aciklama p:last-child {
+      margin-bottom: 0;
+    }
+
+    .kutu {
+      padding: 20px;
+      border: 1px solid var(--cizgi);
+      border-radius: 10px;
+      background: var(--yuzey);
+    }
+
+    form {
+      display: grid;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #64748b;
+      border-radius: 6px;
+      background: var(--yuzey);
+      color: var(--metin);
+      font: inherit;
+    }
+
+    textarea {
+      font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+      font-size: 0.9rem;
+      resize: vertical;
+    }
+
+    .dugmeler {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    button {
+      padding: 8px 18px;
+      border: 2px solid var(--vurgu);
+      border-radius: 6px;
+      background: var(--vurgu);
+      color: #ffffff;
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    button.ikincil {
+      background: var(--yuzey);
+      color: var(--vurgu);
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible {
+      outline: 3px solid var(--vurgu);
+      outline-offset: 2px;
+    }
+
+    .sutunlar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .guvensiz {
+      border-top: 4px solid var(--guvensiz);
+    }
+
+    .guvensiz h2 {
+      color: var(--guvensiz);
+    }
+
+    .guvenli {
+      border-top: 4px solid var(--guvenli);
+    }
+
+    .guvenli h2 {
+      color: var(--guvenli);
+    }
+
+    ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    li {
+      padding: 10px 0;
+      border-bottom: 1px solid var(--cizgi);
+      overflow-wrap: anywhere;
+    }
+
+    li:last-child {
+      border-bottom: none;
+    }
+
+    .bos {
+      margin: 0;
+      color: var(--soluk);
+      font-style: italic;
+    }
+
+    @media (max-width: 640px) {
+      .sutunlar {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>XSS Deneme Sayfası</h1>
+    <div class="aciklama">
+      <p>
+        Bu sayfa, Ödev 6 güvenlik incelemesi için hazırlanmış bir eğitim örneğidir. Form kayıtları
+        sayfada listelenmek istendiğinde, kullanıcının yazdığı metni <code>innerHTML</code> ile
+        yazmanın neden tehlikeli olduğunu, <code>textContent</code> ile yazmanın ise neden güvenli
+        olduğunu yan yana gösterir.
+      </p>
+      <p>
+        Gerçek veri kullanmaz. Eklediğiniz kayıtlar yalnızca bu sekmenin belleğinde durur, hiçbir yere
+        kaydedilmez ve sayfa yenilenince silinir. Sitedeki hiçbir sayfadan bu sayfaya bağlantı verilmez.
+      </p>
+    </div>
+
+    <form class="kutu" id="deneme-formu">
+      <div>
+        <label for="ad">Ad</label>
+        <input type="text" id="ad" name="ad" autocomplete="off" required>
+      </div>
+      <div>
+        <label for="mesaj">Mesaj</label>
+        <textarea id="mesaj" name="mesaj" rows="3" required></textarea>
+      </div>
+      <div class="dugmeler">
+        <button type="submit">Listeye ekle</button>
+        <button type="button" class="ikincil" id="ornek-dugmesi">Zararlı örnek girdiyi doldur</button>
+      </div>
+    </form>
+
+    <div class="sutunlar">
+      <section class="kutu guvensiz" aria-labelledby="guvensiz-baslik">
+        <h2 id="guvensiz-baslik">Güvensiz: innerHTML</h2>
+        <p class="bos">Henüz kayıt yok.</p>
+        <ul id="guvensiz-liste"></ul>
+      </section>
+      <section class="kutu guvenli" aria-labelledby="guvenli-baslik">
+        <h2 id="guvenli-baslik">Güvenli: textContent</h2>
+        <p class="bos">Henüz kayıt yok.</p>
+        <ul id="guvenli-liste"></ul>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const kayitlar = [];
+    const ZARARLI_ORNEK = "<img src=x onerror=\"this.insertAdjacentText('afterend', '⚠ Bu kod çalıştırıldı!')\">";
+
+    const denemeFormu = document.querySelector("#deneme-formu");
+    const adAlani = document.querySelector("#ad");
+    const mesajAlani = document.querySelector("#mesaj");
+    const ornekDugmesi = document.querySelector("#ornek-dugmesi");
+    const guvensizListe = document.querySelector("#guvensiz-liste");
+    const guvenliListe = document.querySelector("#guvenli-liste");
+    const bosMesajlari = document.querySelectorAll(".bos");
+
+    function guvensizListele() {
+      let html = "";
+      for (const kayit of kayitlar) {
+        html += `<li><strong>${kayit.ad}</strong>: ${kayit.mesaj}</li>`;
+      }
+      guvensizListe.innerHTML = html;
+    }
+
+    function guvenliListele() {
+      guvenliListe.replaceChildren();
+      for (const kayit of kayitlar) {
+        const satir = document.createElement("li");
+        const adEtiketi = document.createElement("strong");
+        const mesajMetni = document.createElement("span");
+        adEtiketi.textContent = kayit.ad;
+        mesajMetni.textContent = ": " + kayit.mesaj;
+        satir.append(adEtiketi, mesajMetni);
+        guvenliListe.append(satir);
+      }
+    }
+
+    denemeFormu.addEventListener("submit", function (olay) {
+      olay.preventDefault();
+      kayitlar.push({ ad: adAlani.value, mesaj: mesajAlani.value });
+      guvensizListele();
+      guvenliListele();
+      for (const bosMesaji of bosMesajlari) {
+        bosMesaji.hidden = true;
+      }
+      denemeFormu.reset();
+      adAlani.focus();
+    });
+
+    ornekDugmesi.addEventListener("click", function () {
+      mesajAlani.value = ZARARLI_ORNEK;
+      mesajAlani.focus();
+    });
+  </script>
+</body>
+</html>
