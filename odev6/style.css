@@ -1,4 +1,4 @@
-/* Fatih Mehmet Ata — Dijital Kartvizit (GEP1316 Haftalık Ödev 5)
+/* Fatih Mehmet Ata — Dijital Kartvizit (GEP1316 Haftalık Ödev 6)
    Yalnızca CSS: renk paleti, yazı tipi, kutu modeli, flexbox/grid yerleşim
    ve telefon için @media kuralı. */
 
@@ -17,6 +17,20 @@
     Arial, sans-serif;
   --yaricap: 12px;
   --genislik: 1000px;
+  color-scheme: dark;
+}
+
+:root[data-tema="aydinlik"] {
+  --bg: #f5f8fc;
+  --yuzey: #ffffff;
+  --cizgi: #dbe3ee;
+  --kenar: #64748b;
+  --metin: #0f1b33;
+  --soluk: #475569;
+  --vurgu: #0f766e;
+  --vurgu-hover: #115e59;
+  --vurgu-uzeri: #ffffff;
+  color-scheme: light;
 }
 
 /* ===== 2. Temel kurallar ve kutu modeli ===== */
@@ -114,6 +128,23 @@ main > .iki-sutun {
   margin: 0;
   color: var(--soluk);
   font-size: 1.15rem;
+}
+
+.tema-dugme {
+  align-self: center;
+  margin-left: auto;
+  padding: 8px 18px;
+  border: 2px solid var(--vurgu);
+  background: transparent;
+  color: var(--vurgu);
+  font-size: 0.95rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.tema-dugme:hover {
+  background: var(--vurgu);
+  color: var(--vurgu-uzeri);
 }
 
 /* ===== 4. Kutular ve iki sütunlu yerleşim (grid) ===== */
@@ -309,6 +340,10 @@ button:hover {
   .avatar {
     width: 110px;
     height: 110px;
+  }
+
+  .tema-dugme {
+    margin-left: 0;
   }
 
   h1 {
