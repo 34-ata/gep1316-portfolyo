@@ -37,4 +37,7 @@ Ekonomi bana bir işletmenin hangi kararı neden verdiğini anlatıyor; kodlama 
 - **Haftalık Ödev 5:** HTML/CSS ile kişisel tanıtım sayfası (dijital kartvizit) → [odev5/](odev5/) · [canlı sayfa](https://34-ata.github.io/gep1316-portfolyo/odev5/)
   - [index.html](odev5/index.html) ve [style.css](odev5/style.css): YZ prototipi üzerine 8 değişiklik ve erişilebilirlik düzeltmeleri
   - [ekran_goruntuleri/](odev5/ekran_goruntuleri/): Prototip ve son hâl, form testleri, kontrast, Lighthouse, WAVE ve klavye testi
+- **Haftalık Ödev 6:** Ödev 5 sayfasına JavaScript ile etkileşim ve güvenlik incelemesi → [odev6/](odev6/) · [canlı sayfa](https://34-ata.github.io/gep1316-portfolyo/odev6/)
+  - [script.js](odev6/script.js): Karanlık/aydınlık mod, form doğrulama ve rastgele alıntı; her fonksiyon açıklamalı
+  - [guvenlik/](odev6/guvenlik/): Gemini'nin incelenen form kayıt kodları ve [XSS deneme sayfası](https://34-ata.github.io/gep1316-portfolyo/odev6/guvenlik/xss_deneme.html)
 - **Ara Değerlendirme Ödevi 2:** Bu repodaki çok sayfalı portfolyo sitesi → [canlı site](https://34-ata.github.io/gep1316-portfolyo/)
