@@ -114,14 +114,17 @@
           <div class="alan">
             <label for="ad">Ad</label>
             <input type="text" id="ad" name="ad" autocomplete="name" placeholder="Adınız" required>
+            <p class="hata-mesaji" id="ad-hata" hidden></p>
           </div>
           <div class="alan">
             <label for="eposta">E-posta</label>
             <input type="email" id="eposta" name="eposta" autocomplete="email" placeholder="ornek@eposta.com" required>
+            <p class="hata-mesaji" id="eposta-hata" hidden></p>
           </div>
           <div class="alan">
             <label for="mesaj">Mesaj</label>
             <textarea id="mesaj" name="mesaj" rows="4" placeholder="Mesajınız" required></textarea>
+            <p class="hata-mesaji" id="mesaj-hata" hidden></p>
           </div>
           <button type="submit" aria-describedby="form-notu">Gönder</button>
         </form>
